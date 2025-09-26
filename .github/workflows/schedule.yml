@@ -1,0 +1,22 @@
+name: Slot Checker
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'    # Her 5 dakikada bir
+  workflow_dispatch:         # Manuel tetikleme imkanı
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'   # ihtiyacına göre
+      - name: Run slot checker
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: php check_slots.php
